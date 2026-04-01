@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Membership</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#000000,#1a1a1a);
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* 🪙 COINS */
+.coin{
+  position:fixed;
+  bottom:-50px;
+  width:15px;
+  height:15px;
+  background:gold;
+  border-radius:50%;
+  opacity:0.7;
+  animation:coinMove 10s infinite;
+  pointer-events:none;
+}
+@keyframes coinMove{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-120vh);}
+}
+
+.container{padding:20px;}
+
+h1{
+  color:#ffd700;
+  text-shadow:0 0 15px gold;
+}
+
+/* OFFER */
+.offer{
+  color:#ff4d4d;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+/* CARD */
+.card{
+  background:linear-gradient(145deg,#111,#1f1f1f);
+  padding:20px;
+  width:270px;
+  margin:15px auto;
+  border-radius:15px;
+  border:1px solid rgba(255,215,0,0.4);
+  position:relative;
+  transition:0.3s;
+}
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 30px rgba(255,215,0,0.6);
+}
+
+/* BADGE */
+.badge{
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  background:#ff3c3c;
+  padding:5px 10px;
+  border-radius:10px;
+  font-size:12px;
+}
+
+/* PRICE */
+.old{
+  text-decoration:line-through;
+  color:#aaa;
+}
+
+/* 💎 BUTTON */
+button{
+  background:linear-gradient(45deg,#ffd700,#ffb300);
+  border:none;
+  padding:12px 25px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:10px;
+  font-weight:bold;
+  font-size:15px;
+  transition:0.3s;
+  box-shadow:0 0 10px rgba(255,215,0,0.5);
+}
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px gold;
+}
+
+/* INPUT */
+input{
+  padding:10px;
+  width:80%;
+  margin-top:10px;
+  border-radius:8px;
+  border:none;
+}
+
+/* QR */
+.qr img{
+  width:220px;
+  margin-top:10px;
+  border-radius:15px;
+  border:2px solid gold;
+}
+
+.success{color:lightgreen;}
+.error{color:red;}
+.hidden{display:none;}
+
+.whatsapp{
+  display:none;
+  margin-top:20px;
+}
+.whatsapp a{
+  background:#25D366;
+  padding:10px 20px;
+  border-radius:8px;
+  color:#fff;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COINS -->
+<div class="coin" style="left:10%"></div>
+<div class="coin" style="left:30%"></div>
+<div class="coin" style="left:50%"></div>
+<div class="coin" style="left:70%"></div>
+<div class="coin" style="left:90%"></div>
+
+<div class="container">
+
+<h1>💎 Prime Membership</h1>
+<p class="offer">🔥 Hurry up! Limited time luxury offer 🔥</p>
+
+<!-- PLAN 1 -->
+<div class="card">
+<div class="badge">30% OFF</div>
+<h2>₹999</h2>
+<p class="old">₹1428</p>
+<p>1 Month</p>
+<button onclick="selectPlan(999)">💎 Buy Now</button>
+</div>
+
+<!-- PLAN 2 -->
+<div class="card">
+<div class="badge">40% OFF</div>
+<h2>₹1899</h2>
+<p class="old">₹3165</p>
+<p>3 Months</p>
+<button onclick="selectPlan(1899)">💎 Buy Now</button>
+</div>
+
+<!-- PLAN 3 -->
+<div class="card">
+<div class="badge">50% OFF</div>
+<h2>₹3499</h2>
+<p class="old">₹6998</p>
+<p>6 Months</p>
+<button onclick="selectPlan(3499)">💎 Buy Now</button>
+</div>
+
+<!-- PAYMENT -->
+<div id="paymentSection" class="hidden">
+
+<h2 id="selectedPlan"></h2>
+
+<div class="qr">
+<h3>Scan & Pay</h3>
+<img id="qrCode">
+<p>UPI: pandeyraushani@fam</p>
+</div>
+
+<input type="text" id="userId" placeholder="Enter your ID">
+<input type="number" id="amount" placeholder="Enter Paid Amount">
+<input type="text" id="txn" placeholder="Transaction ID">
+<input type="file" id="screenshot" accept="image/png, image/jpeg">
+
+<br>
+<button onclick="submitForm()">Submit</button>
+
+<div id="msg"></div>
+
+</div>
+
+<!-- WHATSAPP -->
+<div class="whatsapp" id="waBox">
+<a id="waLink" target="_blank">Chat on WhatsApp</a>
+</div>
+
+</div>
+
+<script>
+let selectedAmount=0;
+
+function selectPlan(amount){
+  selectedAmount=amount;
+  document.getElementById("paymentSection").style.display="block";
+  document.getElementById("selectedPlan").innerText="Selected Plan: ₹"+amount;
+
+  let upi="upi://pay?pa=pandeyraushani@fam&pn=Premium&am="+amount+"&cu=INR";
+  let qr="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(upi);
+  document.getElementById("qrCode").src=qr;
+}
+
+function submitForm(){
+  let id=document.getElementById("userId").value;
+  let amount=document.getElementById("amount").value;
+  let txn=document.getElementById("txn").value;
+  let file=document.getElementById("screenshot").files[0];
+  let msg=document.getElementById("msg");
+
+  msg.innerHTML="";
+
+  if(!id||!amount||!txn||!file){
+    msg.innerHTML="<div class='error'>Fill all details</div>";
+    return;
+  }
+
+  if(!["image/jpeg","image/png"].includes(file.type)){
+    msg.innerHTML="<div class='error'>Upload valid screenshot</div>";
+    return;
+  }
+
+  if(parseInt(amount)!==selectedAmount){
+    msg.innerHTML="<div class='error'>Amount mismatch</div>";
+    return;
+  }
+
+  msg.innerHTML="<div class='success'>Payment submitted!</div>";
+  document.getElementById("waBox").style.display="block";
+
+  let text=`Payment Done%0APlan: ₹${selectedAmount}%0AID: ${id}%0ATXN: ${txn}`;
+  document.getElementById("waLink").href="https://wa.me/1262184643?text="+text;
+}
+</script>
+
+</body>
+</html>
